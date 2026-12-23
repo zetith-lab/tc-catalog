@@ -62,7 +62,7 @@ ul.ig li.top a::after{content:"最有力";font-size:11px;background:var(--hl);co
 .pvh{display:flex;gap:16px;align-items:flex-start;position:sticky;top:-24px;background:#fff;padding:10px 0;border-bottom:1px solid var(--line);z-index:1}.pvh .bb{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.pvh .x{border:0;background:var(--ink);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
 #pv section{margin:16px 0;border-bottom:1px dashed var(--line);padding-bottom:12px}.ph2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px}.ph2 b{font-size:15px}.ph2 span{color:var(--mut)}.ph2 .kk{background:#dcfce7;color:#166534;border-radius:4px;padding:1px 6px}.ph2 .tt{color:var(--ink);font-weight:600}.ph2 .bb{margin-left:auto;display:flex;gap:6px;align-items:center}.ph2 a{font-size:12.5px;color:var(--acc)}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;margin-top:8px}.igl{font-size:12px;margin-left:6px;color:#c13584;text-decoration:none;white-space:nowrap}.igl:hover{text-decoration:underline}fieldset.inf{border:1px solid var(--line);border-radius:8px;padding:6px 10px 10px;margin:10px 0}fieldset.inf legend{font-size:12px;color:var(--mut)}fieldset.inf textarea,fieldset.inf input,fieldset.inf select{width:100%;box-sizing:border-box}.inr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:6px}.ed.fav{color:#b45309;border-color:#f5d08a;background:#fff}.ed.fav.on{background:#fbbf24;color:#3b2a00;border-color:#f59e0b;font-weight:700}.chip.favc{border-color:#f59e0b}.pg .pi{position:relative;display:block}.pg .rmx{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font:700 17px/26px sans-serif;text-align:center;cursor:pointer}.pg .rmx:hover{background:#d33}.pg img{width:100%;display:block;border-radius:6px;cursor:zoom-in;background:#111}
-details.help{margin:2px 0 10px}details.help summary{cursor:pointer;color:var(--acc);font-size:13px;padding:8px 0;display:inline-block}details.oth{margin-top:14px}details.oth summary{cursor:pointer;color:var(--mut);font-size:13px;padding:6px 0}.nh small{display:block;font-weight:400;font-size:12px;margin-top:2px}.nh{font-size:14px;margin:18px 0 8px;color:var(--mut)}.nr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.nc{border:1px solid var(--line);border-radius:8px;padding:6px;font-size:12px}.nc img{width:100%;height:100px;object-fit:cover;border-radius:4px;cursor:zoom-in}.nc p{margin:4px 0}
+#chatl{display:inline-flex;align-items:center;min-height:38px;padding:4px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-size:13px;font-weight:700}.pickb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;margin:0 0 12px;border:2px solid var(--acc);border-radius:10px;background:#fff}.pickb button{min-height:40px;padding:6px 14px;border:1px solid var(--acc);border-radius:8px;background:#fff;color:var(--acc);font:inherit;cursor:pointer}details.help{margin:2px 0 10px}details.help summary{cursor:pointer;color:var(--acc);font-size:13px;padding:8px 0;display:inline-block}details.oth{margin-top:14px}details.oth summary{cursor:pointer;color:var(--mut);font-size:13px;padding:6px 0}.nh small{display:block;font-weight:400;font-size:12px;margin-top:2px}.nh{font-size:14px;margin:18px 0 8px;color:var(--mut)}.nr{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.nc{border:1px solid var(--line);border-radius:8px;padding:6px;font-size:12px}.nc img{width:100%;height:100px;object-fit:cover;border-radius:4px;cursor:zoom-in}.nc p{margin:4px 0}
 #lb .pv,#lb .nx{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;font-size:44px;width:56px;height:80px;cursor:pointer;border-radius:8px}#lb .pv{left:12px}#lb .nx{right:12px}#lb .cap{position:absolute;top:14px;left:0;right:0;text-align:center;color:#fff;font-size:13.5px}#lb{z-index:10}#md{z-index:11}
 .hide{display:none!important}
 .rb{background:var(--hl);color:#fff;border-radius:999px;font-size:12px;padding:2px 8px;font-weight:600}.rb.z{background:#16a34a}
@@ -96,7 +96,7 @@ details.help{margin:2px 0 10px}details.help summary{cursor:pointer;color:var(--a
 <div class="tabs"><button class="on" data-p="cat">症例カタログ（撮影で使用 32件＋Instagram 594件）</button><button data-p="rev" id="rvt" class="hide"></button></div>
 <div class="bar" id="catbar"><span class="seg" id="useg"><button data-u="all" class="on">すべて</button><button data-u="0">未使用のみ</button><button data-u="1">使用済みのみ</button><button data-u="hid">不要にした症例</button></span>
 <select id="sort"><option value="">並び：新しい順</option><option value="l">いいねが多い順</option><option value="s">保存が多い順</option><option value="v">ビューが多い順</option><option value="u">動画で使った回数が多い順</option></select>
-<input id="q" placeholder="キーワード・インスタの投稿リンクで検索（例：拘縮、IG-0012）"></div>
+<input id="q" placeholder="キーワード・インスタの投稿リンクで検索（例：拘縮、IG-0012）"><a id="chatl" href="https://claude.ai/artifact/GnXasCYtrfVMvZtiszRFbe" target="_blank" rel="noopener">Claudeに相談して探す</a></div>
 <div class="bar" id="chips"></div><div class="bar" id="kchips"></div></header>
 <main><div id="cat"><p class="cnt" id="cnt"></p><details class="help"><summary>使い方</summary><p class="cnt">タイプのボタンは複数選べます（例：「拘縮鼻」と「他院修正」を両方押すと、両方に当てはまる症例だけ表示）。「すべて」では全件を投稿の新しい順に表示します（並びは右上で、いいね・保存・ビュー順にも変えられます）。<br>K番号＝撮影素材フォルダの症例（使用済み）、IG番号＝鉄先生Instagram（2023年12月〜2026年12月）の写真投稿。タイプ・術式は投稿本文と画像内の文字から自動で付けています。「術後経過」のボタンも複数選べます（選んだどれかに当てはまる症例を表示。同じ人をまとめたカードは、中の1つでも当てはまれば出ます）。カードを押すと詳しい情報と同じ人の写真が全部、術後経過ごとに出ます。写真の下の「Instagramで開く」で、その写真の投稿を開けます。タブが違っていたら、カードの「＋タブを追加」でチェックを付け外しするか、タブの「×」で外してください（同じ人のカードは全員まとめて変わります）。同じ人のまとめ直しは「同じ人を追加」「外す」で。<br>MFのID（患者ID）がわかる人は、カードを押して「ID・メモ」で入れてください。同じIDの症例は同じ人としてまとまり、全モニ管理にある人はタイプが自動で付き、Notionのその人のページにInstagram投稿が追記されます（毎日の自動更新で）。目元にぼかしが無い＝全顔モニターです。検索欄にはインスタの投稿リンクを貼っても探せます。数値は症例内の投稿で最も大きい値です。</p></details><div id="sections"></div></div>
 <div id="rev" class="hide"></div>
@@ -117,7 +117,7 @@ const ZM={"p995cb5b5e5d8": ["自家組織隆鼻", "鼻の穴・小鼻・鼻孔�
 const RV=[];
 const MC={};
 let LOCAL=false;let PKEY="";const WK={"s": "17dd54f9b23c2f72c8082308973641e4", "i": 600000, "c": "1bf02144b0c782ea770d6e8dbe5d881856373021c4e3e4de71ee233e16e7df2fa76ca5c0429b7b30b99246b3edcf3e4f12bed969df62c431fc216da06ee4cb43", "v": "7240322ef54563e5"};
-const BUILD='20261223134331';
+const BUILD='20261223135151';
 (function(){const q=new URLSearchParams(location.search);if(q.get('b')===BUILD)return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&q.get('b')!==m[1]){q.set('b',m[1]);location.replace(location.pathname+'?'+q)}}).catch(()=>{})})();
 const APPLIED=1797989808079;
 const SYNC="https://script.google.com/macros/s/AKfycbyHTN9GkP9tO5ZBroJMrS6VfEWvCWDoS3k5ck_ZgpsdOeSF45inn_RaKHBmFo0A25IGNA/exec";
@@ -208,10 +208,14 @@ const KBANDS=[['1ヶ月未満',0,28],['1〜2ヶ月',28,84],['3〜5ヶ月',84,168
 function kkBands(c){if(c._kb)return c._kb;const t=kkOf(c),ds=kkDays(t);if(!ds.length&&/ダウンタイム|直後|抜糸/.test(t))ds.push(7);
  const lo=Math.min(...ds),hi=Math.max(...ds),rg=/[〜~～]/.test(t); // 「1日目〜9ヶ月」は間の区分にも入れる
  const r=KBANDS.filter(([,a,b])=>ds.some(d=>d>=a&&d<b)||rg&&a<=hi&&b>lo).map(x=>x[0]);return c._kb=r.length?r:[KNONE]}
-function match(g,q,noK){if(!noK&&ksel.size&&!g.ms.some(c=>kkBands(c).some(b=>ksel.has(b))))return false;if(um==='hid'?!g.hidden:g.hidden)return false;if(um!=='all'&&um!=='hid'&&String(g.used)!==um)return false;for(const t of sel)if(!g.tags.includes(t))return false;
+// チャット（症例さがし）から来たとき：#pick=症例ID,症例ID の症例だけを、その順番で出す
+let pick=null;const readPick=()=>{const m=location.hash.match(/^#pick=([\w,-]+)/);pick=m?m[1].split(',').filter(i=>byId[i]):null;if(pick&&!pick.length)pick=null};
+const clearPick=()=>{if(pick){pick=null;history.replaceState(null,'',location.pathname+location.search)}};
+const pickNo=g=>Math.min(...g.ids.map(i=>pick.indexOf(i)).filter(n=>n>=0));
+function match(g,q,noK){if(pick&&!g.ids.some(i=>pick.includes(i)))return false;if(!noK&&ksel.size&&!g.ms.some(c=>kkBands(c).some(b=>ksel.has(b))))return false;if(um==='hid'?!g.hidden:g.hidden)return false;if(um!=='all'&&um!=='hid'&&String(g.used)!==um)return false;for(const t of sel)if(!g.tags.includes(t))return false;
  if(!q)return true;const sc=igCode($1('#q').value);if(sc)return g.ms.some(c=>scOf(c).includes(sc));const s=g.ms.map(ctext).join(' ');return q.split(/\s+/).some(w=>w&&s.includes(w))}
 const gDate=g=>g.ms.reduce((m,c)=>(c.date||'')>m?c.date:m,'');
-function sorted(a){if(srt==='u')return a.slice().sort((x,y)=>y.uses-x.uses||gDate(y).localeCompare(gDate(x)));if(!srt)return a.slice().sort((x,y)=>gDate(y).localeCompare(gDate(x)));return a.slice().sort((x,y)=>((y.m||{})[srt]??-1)-((x.m||{})[srt]??-1))}
+function sorted(a){if(pick&&!srt)return a.slice().sort((x,y)=>pickNo(x)-pickNo(y));if(srt==='u')return a.slice().sort((x,y)=>y.uses-x.uses||gDate(y).localeCompare(gDate(x)));if(!srt)return a.slice().sort((x,y)=>gDate(y).localeCompare(gDate(x)));return a.slice().sort((x,y)=>((y.m||{})[srt]??-1)-((x.m||{})[srt]??-1))}
 function render(){const q=$1('#q').value.trim().toLowerCase();const V=G.filter(g=>match(g,q));
  const cnt={};V.forEach(g=>g.tags.forEach(t=>cnt[t]=(cnt[t]||0)+1));
  $1('#chips').innerHTML=`<button class="chip${sel.size?'':' on'}" data-t="">すべて <small>${V.length}</small></button>`+TYPES.filter(t=>!NOCASE.includes(t)&&(t===FAV||G.some(g=>g.tags.includes(t)))).map(t=>`<button class="chip${sel.has(t)?' on':''}${cnt[t]?'':' zero'}" data-t="${esc(t)}">${esc(t)} <small>${cnt[t]||0}</small></button>`).join('');
@@ -221,6 +225,7 @@ function render(){const q=$1('#q').value.trim().toLowerCase();const V=G.filter(g
  let h='';
  if(sel.size){h=`<section><h2>${[...sel].map(esc).join(' × ')}${kt} <small>${V.length}件</small></h2><div class="grid">${sorted(V).map(card).join('')}</div></section>`}
  else h=`<section><h2>すべての症例${kt} <small>${V.length}件</small></h2><div class="grid">${sorted(V).map(card).join('')}</div></section>`;
+ if(pick)h=`<div class="pickb"><b>チャットで選んだ症例だけを表示しています</b><button id="pickx">すべての症例に戻す</button></div>`+h;
  $1('#sections').innerHTML=h||'<p class="cnt">該当する症例がありません</p>';
  const nm=V.filter(g=>g.ms.length>1).length;$1('#cnt').textContent=`表示中 ${V.length} 枚（${V.reduce((s,g)=>s+g.ms.length,0)} 症例。うち同じ人をまとめたカード ${nm} 枚）`;}
 function mini(id,key){const c=byId[id];if(!c)return `<div>${id}（見つかりません）</div>`;
@@ -556,7 +561,7 @@ function renderDec(){const allP=Object.values(PR);const nslot=new Set(allP.map(p
  $1('#dec').innerHTML=h;$1('#mkdoc').onclick=()=>{if(!Object.keys(ED.props).length&&!PROPS.length){alert('まだ提案がありません');return}
   if(!(Object.keys(ED.cases).length+Object.keys(ED.dups).length+Object.keys(ED.pairs).length+Object.keys(ED.props).length)){alert('提案はすでにExcelに反映済みです。\n撮影用素材/_tools/修正を反映.command をダブルクリックすると、鉄先生用の確認ページ（撮影用素材/鉄先生_12月撮影_症例の確認.html）が作られます。');return}
   exportEd()}}
-function go(id){$1('.tabs button').click();sel.clear();ksel.clear();um='all';$('#useg button').forEach(b=>b.classList.toggle('on',b.dataset.u==='all'));$1('#q').value=id;render();flash(id)}
+function go(id){clearPick();$1('.tabs button').click();sel.clear();ksel.clear();um='all';$('#useg button').forEach(b=>b.classList.toggle('on',b.dataset.u==='all'));$1('#q').value=id;render();flash(id)}
 document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('a.igl,a.igp,#lb a'))return;const t=ev.target;
  if(t.closest('#tp'))return;
  const ta=t.closest('[data-ta]');if(ta){ev.stopPropagation();openTp(ta.dataset.ta,ta);return}
@@ -592,6 +597,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeTp()});document.addEventListener('keydown',ev=>{if($1('#lb').style.display==='flex'){if(ev.key==='ArrowRight')lbMove(1);if(ev.key==='ArrowLeft')lbMove(-1);if(ev.key==='Escape')$1('#lb').style.display='none';return}
  if(ev.key==='Escape'){if($1('#md').style.display==='flex')close();else if($1('#pv').style.display==='block')closePv()}if(ev.key==='Enter'&&ev.target.id==='ad')$1('#ok').click()});
 $('#useg button').forEach(b=>b.onclick=()=>{$('#useg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');um=b.dataset.u;render()});
+document.addEventListener('click',e=>{if(e.target.id==='pickx'){clearPick();render();window.scrollTo(0,0)}});window.addEventListener('hashchange',()=>{readPick();render();window.scrollTo(0,0)});
 $1('#sort').onchange=e=>{srt=e.target.value;render()};$1('#q').oninput=render;
 $('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
  for(const p of ['cat','dup','rev'])$1('#'+p).classList.toggle('hide',b.dataset.p!==p);
@@ -599,7 +605,7 @@ $('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs button').forEach(x=>x.class
 document.querySelectorAll('img[data-im]').forEach(i=>i.src=IM[i.dataset.im]);
 if(!LOCAL&&WK){const k=localStorage.getItem('tetsuIdKey');if(k&&hex(hmac(k,'verify')).slice(0,16)===WK.v){PKEY=k;LOCAL=true;UNL=true;$1('#q').placeholder='キーワード・患者ID・インスタの投稿リンクで検索（例：拘縮、IG-0012）'}
  $1('header h1').insertAdjacentHTML('beforeend',`<button id="idk" class="ed${UNL?' on':''}">${UNL?'🔓 ID表示中':'🔑 ID検索'}</button>`);$1('#idk').onclick=openKey}
-build();render();renderDups();renderRev();pend();
+build();readPick();render();renderDups();renderRev();pend();
 
 pull();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
 
