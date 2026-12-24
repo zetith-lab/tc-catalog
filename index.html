@@ -117,7 +117,7 @@ const ZM={"p995cb5b5e5d8": ["自家組織隆鼻", "鼻の穴・小鼻・鼻孔�
 const RV=[];
 const MC={};
 let LOCAL=false;let PKEY="";const WK={"s": "17dd54f9b23c2f72c8082308973641e4", "i": 600000, "c": "1bf02144b0c782ea770d6e8dbe5d881856373021c4e3e4de71ee233e16e7df2fa76ca5c0429b7b30b99246b3edcf3e4f12bed969df62c431fc216da06ee4cb43", "v": "7240322ef54563e5"};
-const BUILD='20261224091606';
+const BUILD='20261224101908';
 (function(){const q=new URLSearchParams(location.search);if(q.get('b')===BUILD)return;fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&q.get('b')!==m[1]){q.set('b',m[1]);location.replace(location.pathname+'?'+q)}}).catch(()=>{})})();
 const APPLIED=1797989808079;
 const SYNC="https://script.google.com/macros/s/AKfycbyHTN9GkP9tO5ZBroJMrS6VfEWvCWDoS3k5ck_ZgpsdOeSF45inn_RaKHBmFo0A25IGNA/exec";
@@ -132,16 +132,17 @@ let ED=JSON.parse(localStorage.getItem(KEY)||'{}');
 const SECS=['cases','dups','pairs','props','hide','review'];
 const prune=()=>{for(const s of SECS){ED[s]=ED[s]||{};for(const k in ED[s])if(ED[s][k].ts<=APPLIED)delete ED[s][k];}};prune();
 // 共有保存（SYNC＝Googleスプレッドシートの受け口）。押した修正はその場で送り、開くたびに最新を読み込む
-const SENT_KEY='tetsuCatalogSent';let SENT=JSON.parse(localStorage.getItem(SENT_KEY)||'{}'),syncSt=SYNC?'…':'';
-function push(){if(!SYNC)return;const list=[];for(const s of SECS)for(const k in ED[s]){const j=JSON.stringify(ED[s][k]);if(SENT[s+'\t'+k]!==j)list.push({s,k,v:ED[s][k]})}
- if(!list.length){syncSt='ok';pend();return}syncSt='…';pend();
- fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(list)}).then(r=>{if(!r.ok)throw 0;return r.text()})
-  .catch(()=>fetch(SYNC,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(list)}))
-  .then(()=>{list.forEach(x=>SENT[x.s+'\t'+x.k]=JSON.stringify(x.v));localStorage.setItem(SENT_KEY,JSON.stringify(SENT));syncSt='ok';pend()})
-  .catch(()=>{syncSt='ng';pend()})}
-function pull(){if(!SYNC)return;fetch(SYNC+(SYNC.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.json()).then(R=>{let ch=0;
+const SENT_KEY='tetsuCatalogSent2';let SENT=JSON.parse(localStorage.getItem(SENT_KEY)||'{}'),syncSt=SYNC?'…':'';
+// 読み書きには合言葉で開く鍵（PKEY）から作った署名を付ける。鍵そのものは送らない。合言葉が無い端末の修正は、この端末に残しておき、合言葉を入れたときに送る
+function sreq(op,data){const ts=Date.now(),body=JSON.stringify({op,data}),sig=hex(hmac(hex(hmac(PKEY,'sync-v1')),ts+'\n'+body));
+ return fetch(SYNC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ts,body,sig})}).then(r=>r.json()).then(r=>{if(r.ok!==1)throw new Error(r.error||'ng');return r})}
+const syncNg=e=>{syncSt=e&&['clock','auth','setup'].includes(e.message)?e.message:'ng';pend()};
+function push(){if(!SYNC)return;if(!PKEY){syncSt='lock';pend();return}const list=[];for(const s of SECS)for(const k in ED[s]){const j=JSON.stringify(ED[s][k]);if(SENT[s+'\t'+k]!==j)list.push({s,k,v:ED[s][k]})}
+ if(!list.length){syncSt='ok';pend();return}syncSt='…';pend();const sent=list.map(x=>[x.s+'\t'+x.k,JSON.stringify(x.v)]);
+ return sreq('put',list).then(()=>{sent.forEach(([k,j])=>SENT[k]=j);localStorage.setItem(SENT_KEY,JSON.stringify(SENT));syncSt='ok';pend()}).catch(syncNg)}
+function pull(){if(!SYNC)return;if(!PKEY){syncSt='lock';pend();return}return sreq('get').then(({data:R})=>{let ch=0;
   for(const s of SECS)for(const k in (R[s]||{})){const v=R[s][k];const cur=ED[s][k];if(!cur||(v.ts||0)>(cur.ts||0)){ED[s][k]=v;ch=1}SENT[s+'\t'+k]=JSON.stringify(ED[s][k]===v?v:R[s][k])}
-  prune();localStorage.setItem(KEY,JSON.stringify(ED));localStorage.setItem(SENT_KEY,JSON.stringify(SENT));if(ch)refresh();push()}).catch(()=>{syncSt='ng';pend()})}
+  prune();localStorage.setItem(KEY,JSON.stringify(ED));localStorage.setItem(SENT_KEY,JSON.stringify(SENT));if(ch)refresh();return push()}).catch(syncNg)}
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(ED));pend();push()};
 const pk=(a,b)=>a<b?a+'|'+b:b+'|'+a;
 const idn=id=>(id[0]==='K'?0:1e6)+parseInt(id.replace(/\D/g,''),10);
@@ -233,7 +234,9 @@ function mini(id,key){const c=byId[id];if(!c)return `<div>${id}（見つかり�
  return `<div><div class="phs">${ims}</div><p><b>${c.id}</b>　${esc(c.title||'（見出しなし）')}<br><span class="d">${esc(c.date)}　${c.meta.filter(m=>m[0]==='経過').map(m=>'経過 '+esc(m[1])).join('')}　${c.tags.map(esc).join('・')}</span></p></div>`}
 function renderDups(){$1('#pairs').innerHTML=DUPS.map(d=>{const j=(ED.dups[d.no]||{}).j||d.j;
  return `<div class="pair ${j==='同一人物'?'j1':j==='別人'?'j2':''}" data-no="${d.no}"><div class="top"><b>${d.no}</b><span class="d">似ている度 ${esc(d.d)}</span><span class="jb" style="margin-left:auto">${['同一人物','別人','未判定'].map(x=>`<button data-j="${x}" class="${j===x?'on':''}">${x}</button>`).join('')}</span></div><div class="pc">${mini(d.a,d.ia)}${mini(d.b,d.ib)}</div></div>`}).join('')}
-function pend(){if(SYNC){$1('#pend').innerHTML=syncSt==='ok'?'<span class="sy ok">修正は自動で共有保存されます ✓</span>':syncSt==='ng'?'<span class="sy ng">保存できませんでした（通信を確認）</span> <button id="rt">もう一度送る</button>':'<span class="sy">保存中…</span>';if($1('#rt'))$1('#rt').onclick=()=>{SENT={};push()};return}
+function pend(){if(SYNC){const ng={clock:'保存できませんでした（端末の時刻がずれています）',auth:'保存できませんでした（合言葉が変わった可能性があります）',setup:'保存できませんでした（共有保存の鍵が未設定です）',ng:'保存できませんでした（通信を確認）'}[syncSt],n=SECS.reduce((a,s)=>a+Object.keys(ED[s]).length,0);
+ $1('#pend').innerHTML=syncSt==='ok'?'<span class="sy ok">修正は自動で共有保存されます ✓</span>':syncSt==='lock'?`<span class="sy">${n?`この端末に未反映の修正 ${n}件。`:''}合言葉を入れると共有保存されます</span> <button id="ukey">🔑 合言葉</button>`:ng?`<span class="sy ng">${ng}</span> <button id="rt">もう一度送る</button>`:'<span class="sy">保存中…</span>';
+ if($1('#ukey'))$1('#ukey').onclick=openKey;if($1('#rt'))$1('#rt').onclick=()=>{SENT={};push()};return}
  const n=SECS.reduce((a,s)=>a+Object.keys(ED[s]).length,0);
  $1('#pend').innerHTML=n?`未反映の修正 ${n}件 <button id="exp">修正を書き出す</button><button class="sub" id="clr">取り消す</button>`:'';
  if(n){$1('#exp').onclick=exportEd;$1('#clr').onclick=()=>{if(confirm('このブラウザに保存した未反映の修正をすべて取り消しますか？')){ED={cases:{},dups:{},pairs:{},props:{},hide:{},review:{}};save();refresh()}}}}
@@ -311,7 +314,7 @@ async function unwrap(p){p=p.normalize('NFC').trim();if(!p)return null;const te=
  const k=new TextDecoder().decode(unhex(WK.c).map((x,i)=>x^dk[i]));return hex(hmac(k,'verify')).slice(0,16)===WK.v?k:null}
 function openKey(){const md=$1('#md');
  md.querySelector('.box').innerHTML=UNL?`<h3>🔓 この端末でID表示中</h3><p><small>この端末では患者IDの表示・検索・入力ができます。共用の端末では、使い終わったら合言葉を消してください。</small></p><div class="bt"><button id="cx">閉じる</button><button class="ok" id="ok">この端末の合言葉を消す</button></div>`
- :`<h3>🔑 ID検索</h3><p><label><small>合言葉を入れると、この端末で患者IDの表示・検索ができるようになります（次からは入力不要）</small><input type="password" id="kp" autocomplete="off"></label></p><p><small id="ke"></small></p><div class="bt"><button id="cx">キャンセル</button><button class="ok" id="ok">開く</button></div>`;
+ :`<h3>🔑 ID検索</h3><p><label><small>合言葉を入れると、この端末で患者IDの表示・検索と、修正の共有保存ができるようになります（次からは入力不要）</small><input type="password" id="kp" autocomplete="off"></label></p><p><small id="ke"></small></p><div class="bt"><button id="cx">キャンセル</button><button class="ok" id="ok">開く</button></div>`;
  md.style.display='flex';$1('#cx').onclick=close;
  if(UNL){$1('#ok').onclick=()=>{localStorage.removeItem('tetsuIdKey');location.reload()};return}
  const go=async()=>{$1('#ke').textContent='確認中…';try{const k=await unwrap($1('#kp').value);if(!k){$1('#ke').textContent='合言葉が違います';return}localStorage.setItem('tetsuIdKey',k);location.reload()}catch(e){$1('#ke').textContent='このブラウザでは使えません（'+e+'）'}};
